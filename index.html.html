@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAFÉ 46 SALES — Control Semanal de Yapes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,800..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- ENCABEZADO OSCURO TOSTADO -->
+    <header class="app-header">
+      <div class="header-container">
+        <div class="header-left">
+          <div class="brand-row">
+            <div class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Vapor artesanal -->
+                <path d="M23 19C21 15 24 12 22 8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M31 17C29 12 33 9 30 5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M39 19C37 15 40 13 38 9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Taza -->
+                <path d="M13 26H45V35C45 43.2843 38.2843 50 30 50H28C19.7157 50 13 43.2843 13 35V26Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M18 30C23 28.5 35 28.5 40 30" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.85" />
+                <!-- Asa -->
+                <path d="M45 29H49.5C52.5376 29 55 31.4624 55 34.5C55 37.5376 52.5376 40 49.5 40H44.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Plato -->
+                <path d="M8 53C14 56 44 56 50 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Granos de café -->
+                <ellipse cx="47" cy="57.5" rx="3.5" ry="2.2" transform="rotate(-15 47 57.5)" stroke="#FFFFFF" stroke-width="1.6" />
+                <ellipse cx="55.5" cy="54.5" rx="3" ry="1.9" transform="rotate(20 55.5 54.5)" stroke="#FFFFFF" stroke-width="1.6" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <div class="brand-title-line">
+                <h1 class="brand-title">café 46</h1>
+                <span class="brand-subtitle-tag">SALES</span>
+              </div>
+              <p class="brand-caption">Control Semanal de Yapes • Soles (S/)</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" id="btnWhatsapp" class="btn btn-header">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copiar WhatsApp</span>
+            </button>
+            <button type="button" id="btnCsv" class="btn btn-header">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Exportar CSV</span>
+            </button>
+            <button type="button" id="btnBackup" class="btn btn-header">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>Respaldo</span>
+            </button>
+            <button type="button" id="btnCloseWeek" class="btn btn-header-light">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span>Cerrar Semana</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TARJETA DORADA DE SALDO TOTAL ACTUAL -->
+        <div class="gold-balance-card">
+          <div class="gold-card-top">
+            <span class="gold-label">SALDO TOTAL ACTUAL</span>
+            <span class="gold-badge" aria-hidden="true">S/</span>
+          </div>
+          <div id="saldoTotalDisplay" class="gold-amount">S/ 0.00</div>
+          <div class="gold-formula">Anterior + Yapes − Retiros</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+      <!-- 3 TARJETAS DE RESUMEN -->
+      <section class="summary-grid" aria-label="Resumen de cuentas">
+        <article class="card summary-card">
+          <div class="summary-card-head">
+            <span class="card-kicker">SALDO ANTERIOR</span>
+            <button type="button" id="btnEditPrevBalance" class="icon-btn" title="Editar saldo anterior" aria-label="Editar saldo anterior">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+          </div>
+          <div id="saldoAnteriorDisplay" class="summary-value">S/ 0.00</div>
+          <p class="summary-sub">Base acumulada inicial</p>
+        </article>
+
+        <article class="card summary-card">
+          <div class="summary-card-head">
+            <span class="card-kicker">TOTAL SEMANA (YAPES)</span>
+            <span id="yapesCountBadge" class="pill pill-sage">0 yapes</span>
+          </div>
+          <div id="totalYapesDisplay" class="summary-value text-sage">S/ 0.00</div>
+          <p class="summary-sub">Ingresos de esta semana</p>
+        </article>
+
+        <article class="card summary-card">
+          <div class="summary-card-head">
+            <span class="card-kicker">RETIROS / ENTREGAS</span>
+            <button type="button" id="btnAddWithdrawal" class="btn-mini-danger">+ Retiro</button>
+          </div>
+          <div id="totalRetirosDisplay" class="summary-value text-terracotta">S/ 0.00</div>
+          <p id="retirosCountSub" class="summary-sub">Dinero entregado / insumos (0 retiros)</p>
+        </article>
+      </section>
+
+      <!-- BARRA DE INGRESO RÁPIDO -->
+      <section class="card quick-entry-card" aria-label="Ingreso rápido de Yape">
+        <div class="quick-entry-head">
+          <div class="section-title-group">
+            <span class="accent-bar"></span>
+            <h2>Ingreso Rápido de Yape</h2>
+          </div>
+          <div class="kbd-hint">
+            Usa <kbd>↑</kbd> <kbd>↓</kbd> y <kbd>Tab</kbd> / <kbd>Enter</kbd>
+          </div>
+        </div>
+
+        <form id="yapeForm" class="quick-entry-form" autocomplete="off">
+          <div class="field-group field-client">
+            <label for="clientInput">Cliente</label>
+            <div class="autocomplete-wrap">
+              <input
+                type="text"
+                id="clientInput"
+                placeholder="Ej: Pablo Fac, Julio Zevallos..."
+                autocomplete="off"
+                required
+              />
+              <ul id="autocompleteList" class="autocomplete-list hidden" role="listbox"></ul>
+            </div>
+          </div>
+
+          <div class="field-group field-amount">
+            <label for="amountInput">Monto (S/)</label>
+            <div class="currency-input-wrap">
+              <span class="currency-prefix">S/</span>
+              <input
+                type="number"
+                id="amountInput"
+                step="0.01"
+                min="0.01"
+                placeholder="0.00"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit-yape">
+            + Agregar Yape
+          </button>
+        </form>
+      </section>
+
+      <!-- PESTAÑAS Y PANELES -->
+      <section class="card tabs-card">
+        <nav class="tabs-nav" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="movimientos" role="tab" aria-selected="true">
+            Movimientos de la Semana
+          </button>
+          <button type="button" class="tab-btn" data-tab="resumen" role="tab" aria-selected="false">
+            Resumen por Cliente
+          </button>
+          <button type="button" class="tab-btn" data-tab="directorio" role="tab" aria-selected="false">
+            Directorio de Clientes
+          </button>
+          <button type="button" class="tab-btn" data-tab="historial" role="tab" aria-selected="false">
+            Historial de Semanas
+          </button>
+        </nav>
+
+        <!-- TAB 1: MOVIMIENTOS -->
+        <div id="tab-movimientos" class="tab-panel active">
+          <div class="panel-toolbar">
+            <div class="search-box">
+              <input type="text" id="searchMovements" placeholder="Buscar cliente o concepto..." />
+            </div>
+            <div class="filter-pills">
+              <button type="button" class="filter-pill active" data-filter="all">Todos</button>
+              <button type="button" class="filter-pill" data-filter="yape">Solo Yapes</button>
+              <button type="button" class="filter-pill" data-filter="retiro">Solo Retiros</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Fecha / Hora</th>
+                  <th>Tipo</th>
+                  <th>Cliente / Concepto</th>
+                  <th class="text-right">Monto</th>
+                  <th class="text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="movementsTableBody"></tbody>
+            </table>
+          </div>
+          <div id="movementsEmpty" class="empty-state hidden">
+            No hay movimientos registrados esta semana. Agrega el primer Yape arriba.
+          </div>
+        </div>
+
+        <!-- TAB 2: RESUMEN POR CLIENTE -->
+        <div id="tab-resumen" class="tab-panel">
+          <div id="clientSummaryList" class="summary-client-list"></div>
+          <div id="clientSummaryEmpty" class="empty-state hidden">
+            Aún no hay Yapes esta semana para agrupar por cliente.
+          </div>
+        </div>
+
+        <!-- TAB 3: DIRECTORIO DE CLIENTES -->
+        <div id="tab-directorio" class="tab-panel">
+          <div class="directory-head">
+            <div>
+              <h3>Directorio para Autocompletado</h3>
+              <p class="muted-text">Los nombres guardados aquí aparecerán automáticamente al escribir en el ingreso rápido.</p>
+            </div>
+            <form id="addClientForm" class="inline-form">
+              <input type="text" id="newClientInput" placeholder="Nuevo cliente..." required />
+              <button type="submit" class="btn btn-primary">+ Guardar</button>
+            </form>
+          </div>
+          <div id="clientsDirectoryGrid" class="directory-grid"></div>
+        </div>
+
+        <!-- TAB 4: HISTORIAL DE SEMANAS -->
+        <div id="tab-historial" class="tab-panel">
+          <div id="historyList" class="history-list"></div>
+          <div id="historyEmpty" class="empty-state hidden">
+            Todavía no has cerrado ninguna semana. Cuando cierres una semana, quedará archivada aquí.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA OSCURO -->
+    <footer class="app-footer">
+      <p>☕ CAFÉ 46 SALES • Datos guardados automáticamente en este navegador</p>
+    </footer>
+  </div>
+
+  <!-- MODAL: EDITAR SALDO ANTERIOR -->
+  <div id="modalPrevBalance" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Editar Saldo Anterior</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form id="prevBalanceForm" class="modal-body">
+        <p class="muted-text">Actualiza el saldo base acumulado antes de los movimientos de esta semana.</p>
+        <div class="field-group">
+          <label for="prevBalanceInput">Nuevo Saldo Anterior (S/)</label>
+          <div class="currency-input-wrap">
+            <span class="currency-prefix">S/</span>
+            <input type="number" id="prevBalanceInput" step="0.01" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Saldo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTRAR RETIRO -->
+  <div id="modalWithdrawal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Registrar Retiro / Entrega</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form id="withdrawalForm" class="modal-body">
+        <p class="muted-text">Registra dinero retirado para insumos, compras o entregas a tu mamá.</p>
+        <div class="field-group">
+          <label for="withdrawalConceptInput">Concepto / Motivo</label>
+          <input type="text" id="withdrawalConceptInput" placeholder="Ej: Compra de insumos, Entrega a mamá..." required />
+        </div>
+        <div class="field-group">
+          <label for="withdrawalAmountInput">Monto Retirado (S/)</label>
+          <div class="currency-input-wrap">
+            <span class="currency-prefix">S/</span>
+            <input type="number" id="withdrawalAmountInput" step="0.01" min="0.01" placeholder="0.00" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-danger">Registrar Retiro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CERRAR SEMANA -->
+  <div id="modalCloseWeek" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Cerrar Semana y Reiniciar</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form id="closeWeekForm" class="modal-body">
+        <p class="muted-text">Se guardará un registro en el Historial, se limpiarán los movimientos actuales y el saldo final pasará a ser tu nuevo Saldo Anterior.</p>
+        <div class="close-summary-box">
+          <div class="close-row"><span>Saldo Anterior:</span><strong id="cwPrev">S/ 0.00</strong></div>
+          <div class="close-row"><span>+ Total Yapes:</span><strong id="cwYapes" class="text-sage">S/ 0.00</strong></div>
+          <div class="close-row"><span>− Retiros registrados:</span><strong id="cwRetiros" class="text-terracotta">S/ 0.00</strong></div>
+          <hr />
+          <div class="close-row"><span>Saldo actual antes de cierre:</span><strong id="cwCurrent">S/ 0.00</strong></div>
+        </div>
+
+        <div class="field-group">
+          <label for="extraWithdrawalInput">¿Retiro final de cierre? (Opcional)</label>
+          <div class="currency-input-wrap">
+            <span class="currency-prefix">S/</span>
+            <input type="number" id="extraWithdrawalInput" step="0.01" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="close-preview-final">
+          <span>Nuevo Saldo Anterior para la próxima semana:</span>
+          <strong id="cwNewPrev">S/ 0.00</strong>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar Cierre</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RESPALDO (.JSON) -->
+  <div id="modalBackup" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Respaldo de Datos (.json)</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="backup-section">
+          <h4>1. Exportar copia de seguridad</h4>
+          <p class="muted-text">Descarga un archivo con tu saldo, movimientos actuales, directorio de clientes e historial completo.</p>
+          <button type="button" id="btnExportJson" class="btn btn-primary btn-full">
+            Descargar Respaldo (.json)
+          </button>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="backup-section">
+          <h4>2. Restaurar desde un archivo</h4>
+          <p class="muted-text">Carga un respaldo previo para restaurar o transferir tus cuentas a este dispositivo.</p>
+          <input type="file" id="importJsonFile" accept=".json,application/json" class="hidden" />
+          <button type="button" id="btnSelectJson" class="btn btn-outline btn-full">
+            Seleccionar archivo de respaldo (.json)
+          </button>
+
+          <div id="importPreviewBox" class="import-preview hidden">
+            <div class="import-preview-title">Resumen del archivo detectado:</div>
+            <ul id="importPreviewDetails"></ul>
+            <div class="modal-actions">
+              <button type="button" id="btnCancelImport" class="btn btn-ghost">Cancelar</button>
+              <button type="button" id="btnConfirmImport" class="btn btn-danger">Sí, restaurar datos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
